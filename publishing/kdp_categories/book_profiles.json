@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "books": {
     "B001": {
       "title": "Inventory Management: Decision-Making Through Case Studies",
@@ -8,6 +8,11 @@
         "Business & Money > Management & Leadership > Planning & Forecasting": 4,
         "Business & Money > Management & Leadership > Production & Operations": 3,
         "Business & Money > Processes & Infrastructure > Operations Research": 2
+      },
+      "scoped_path_overrides": {
+        "Amazon.com|kindle": {
+          "Business & Money > Processes & Infrastructure > Operations Research": "Business & Money > Management & Leadership > Operations Research"
+        }
       }
     },
     "B002": {
@@ -19,6 +24,11 @@
         "Business & Money > Management & Leadership > Distribution & Warehouse Management": 2,
         "Business & Money > Management & Leadership > Planning & Forecasting": 2,
         "Business & Money > Industries > Transportation": 1
+      },
+      "scoped_path_overrides": {
+        "Amazon.com|kindle": {
+          "Business & Money > Processes & Infrastructure > Operations Research": "Business & Money > Management & Leadership > Operations Research"
+        }
       }
     },
     "B003": {
@@ -31,7 +41,12 @@
         "Business & Money > Management & Leadership > Planning & Forecasting": 3,
         "Business & Money > Management & Leadership > Strategy & Competition": 2
       },
-      "source": "2026-12-13 B004 recovery checkpoint scope boundaries; B003 RC10 private integration register. Subject only, not final title."
+      "source": "2026-12-13 B004 recovery checkpoint scope boundaries; B003 RC10 private integration register. Subject only, not final title.",
+      "scoped_path_overrides": {
+        "Amazon.com|kindle": {
+          "Business & Money > Processes & Infrastructure > Operations Research": "Business & Money > Management & Leadership > Operations Research"
+        }
+      }
     },
     "B004": {
       "title": "Warehouse operations (working scope)",
@@ -43,8 +58,13 @@
         "Business & Money > Management & Leadership > Management Science": 3,
         "Business & Money > Management & Leadership > Planning & Forecasting": 2
       },
-      "source": "2026-12-13 B004 recovery checkpoint: warehouse-internal decision workbook, full production blocked. Subject only, not final title."
+      "source": "2026-12-13 B004 recovery checkpoint: warehouse-internal decision workbook, full production blocked. Subject only, not final title.",
+      "scoped_path_overrides": {
+        "Amazon.com|kindle": {
+          "Business & Money > Processes & Infrastructure > Operations Research": "Business & Money > Management & Leadership > Operations Research"
+        }
+      }
     }
   },
-  "note": "Editorial relevance weights on exact full paths; not sales estimates. B003/B004 provisional subject profiles, no final title or publication approval. All placements require live picker confirmation."
+  "note": "Editorial relevance weights on exact full paths; not sales estimates. B003/B004 provisional subject profiles, no final title or publication approval. All placements require live picker confirmation. US Kindle path override from S05; historical paths retained for unknown other scopes."
 }

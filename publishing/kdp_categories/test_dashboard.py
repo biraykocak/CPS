@@ -7,17 +7,17 @@ class DashboardTests(unittest.TestCase):
     def test_seed_scopes(self):
         data = dashboard.payload(catalog.read("historical_reference.json"))
         self.assertEqual(data["historical_count"], 57)
-        self.assertEqual(data["observed_count"], 23)
-        self.assertEqual(sum(r["status"] == "picker_observed" for r in data["scopes"]["Amazon.com|kindle"]), 23)
+        self.assertEqual(data["observed_count"], 43)
+        self.assertEqual(sum(r["status"] == "picker_observed" for r in data["scopes"]["Amazon.com|kindle"]), 43)
         self.assertTrue(all(r["status"] != "picker_observed" for r in data["scopes"]["Amazon.com|paperback"]))
-        self.assertEqual(len(catalog.recommend(data["scopes"]["Amazon.com|kindle"], data["profiles"]["B002"]["paths"])), 6)
+        self.assertEqual(len(catalog.recommend(data["scopes"]["Amazon.com|kindle"], catalog.profile_paths(data["profiles"]["B002"], "Amazon.com", "kindle"))), 6)
 
     def test_provisional_profiles(self):
         data = dashboard.payload(catalog.read("historical_reference.json"))
         for book in ("B003", "B004"):
             profile = data["profiles"][book]
             self.assertEqual(profile["status"], "provisional_subject_profile")
-            rows = catalog.recommend(data["scopes"]["Amazon.com|kindle"], profile["paths"])
+            rows = catalog.recommend(data["scopes"]["Amazon.com|kindle"], catalog.profile_paths(profile, "Amazon.com", "kindle"))
             self.assertEqual(len(rows), 5)
             self.assertTrue(all(r["path"][0] == "Business & Money" for _, r in rows))
 

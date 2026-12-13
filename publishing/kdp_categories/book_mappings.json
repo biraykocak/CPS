@@ -13,7 +13,20 @@
       "status": "picker_checked_not_saved",
       "observed_on": "2026-12-13",
       "evidence": "B002 picker screenshot, v0.1.0 S01"
+    },
+    {
+      "book": "B002",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Operations Research"
+      ],
+      "status": "picker_checked_not_saved",
+      "observed_on": "2026-12-13",
+      "evidence": "S05; previous Transportation observation retained as history, simultaneous selection not established."
     }
   ],
-  "note": "No published placement inferred. Suggested paths are produced by recommend, not recorded as selections."
+  "note": "No published placement inferred. Suggested paths are produced by recommend, not recorded as selections. Individual records are timestamped observations, not a current saved selection."
 }

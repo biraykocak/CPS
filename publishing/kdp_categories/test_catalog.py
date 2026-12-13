@@ -21,11 +21,20 @@ class CatalogueTests(unittest.TestCase):
 
     def test_b002(self):
         rows = catalog.catalogue(self.ref, "Amazon.com", "kindle")
-        terms = catalog.read("book_profiles.json")["books"]["B002"]["paths"]
+        terms = catalog.profile_paths(catalog.read("book_profiles.json")["books"]["B002"], "Amazon.com", "kindle")
         ranked = catalog.recommend(rows, terms)
         self.assertEqual(ranked[0][1]["path"][-1], "Operations Research")
         self.assertEqual({r["path"][-1] for _, r in ranked[:3]},
                          {"Operations Research", "Production & Operations", "Management Science"})
+
+    def test_live_operations_research_path(self):
+        profile = catalog.read("book_profiles.json")["books"]["B002"]
+        rows = catalog.catalogue(self.ref, "Amazon.com", "kindle")
+        ranked = catalog.recommend(rows, catalog.profile_paths(profile, "Amazon.com", "kindle"))
+        self.assertEqual(ranked[0][1]["path"], ["Business & Money", "Management & Leadership", "Operations Research"])
+        self.assertTrue(all(r["status"] == "picker_observed" for _, r in ranked[:3]))
+        other = catalog.profile_paths(profile, "Amazon.com", "paperback")
+        self.assertIn("Business & Money > Processes & Infrastructure > Operations Research", other)
 
     def test_full_path_disambiguation(self):
         rows = catalog.catalogue(self.ref, "Amazon.com", "kindle")
@@ -39,10 +48,10 @@ class CatalogueTests(unittest.TestCase):
                          "reference_ids": ["999"], "observed_id": None})
         profiles = catalog.read("book_profiles.json")["books"]
         for book in ("B001", "B002"):
-            ranked = catalog.recommend(rows, profiles[book]["paths"])
+            ranked = catalog.recommend(rows, catalog.profile_paths(profiles[book], "Amazon.com", "kindle"))
             self.assertTrue(ranked)
             self.assertTrue(all(r["path"][0] == "Business & Money" for _, r in ranked))
-        self.assertEqual(len(catalog.recommend(rows, profiles["B002"]["paths"])), 6)
+        self.assertEqual(len(catalog.recommend(rows, catalog.profile_paths(profiles["B002"], "Amazon.com", "kindle"))), 6)
 
 if __name__ == "__main__":
     unittest.main()

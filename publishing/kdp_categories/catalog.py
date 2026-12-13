@@ -73,6 +73,13 @@ def catalogue(reference, marketplace, fmt):
         result[path] = {"path": list(path), "status": "picker_observed", "reference_ids": sorted(grouped.get(path, set())), "observed_id": r["node_id"]}
     return list(result.values())
 
+def profile_paths(profile, marketplace, fmt):
+    paths = dict(profile["paths"])
+    for old, new in profile.get("scoped_path_overrides", {}).get(marketplace + "|" + fmt, {}).items():
+        if old in paths:
+            paths[new] = paths.pop(old)
+    return paths
+
 def recommend(rows, paths):
     scored = []
     for r in rows:
@@ -119,7 +126,7 @@ def main():
         profiles = read("book_profiles.json")["books"]
         if a.query not in profiles:
             p.error("Unknown book profile; add verified subject terms first")
-        matches = recommend(rows, profiles[a.query]["paths"])
+        matches = recommend(rows, profile_paths(profiles[a.query], a.marketplace, a.format))
         for score, row in matches:
             show(row, score)
     print("Verify availability in the live KDP picker before selection.")

@@ -48,3 +48,7 @@ See [V030.md](V030.md). Run `python dashboard.py --open` after local tests. Gene
 ## v0.3.1 draft restore and provisional profiles
 
 See [V031.md](V031.md). No live KDP connection or publication authority.
+
+## Current US Kindle picker evidence
+
+See [PICKER_UPDATE_20261213.md](PICKER_UPDATE_20261213.md); 43 observed placements, scoped path correction.

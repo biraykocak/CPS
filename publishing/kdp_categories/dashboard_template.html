@@ -43,7 +43,7 @@ const draftKey=()=>[$("book").value,scope()].join("|");
 function selected(){const key=draftKey();if(!state.drafts.has(key))state.drafts.set(key,[]);return state.drafts.get(key)}
 function levels(){const rows=scopeRows();choices($("root"),[...new Set(rows.map(r=>r.path[0]))].sort(),"Tümü");branches()}
 function branches(){const root=$("root").value;const rows=scopeRows().filter(r=>!root||r.path[0]===root);choices($("branch"),[...new Set(rows.map(r=>r.path[1]).filter(Boolean))].sort(),"Tümü")}
-function weight(r){return (data.profiles[$("book").value]?.paths||{})[pathKey(r)]||0}
+function weight(r){const profile=data.profiles[$("book").value]||{},paths={...profile.paths};for(const [old,next] of Object.entries(profile.scoped_path_overrides?.[scope()]||{})){if(Object.prototype.hasOwnProperty.call(paths,old)){paths[next]=paths[old];delete paths[old]}}return paths[pathKey(r)]||0}
 function refresh(reset=true){if(reset)state.page=0;const rows=scopeRows();const q=$("query").value.trim().toLowerCase(),root=$("root").value,branch=$("branch").value,status=$("status").value;
 state.filtered=rows.filter(r=>($("mode").value!=="recommend"||weight(r)>0)&&(!root||r.path[0]===root)&&(!branch||r.path[1]===branch)&&(!status||r.status===status)&&(!q||pathKey(r).toLowerCase().includes(q)||r.reference_ids.some(id=>id.includes(q))||String(r.observed_id||"").includes(q)));
 state.filtered.sort((a,b)=>($("mode").value==="recommend"?weight(b)-weight(a):0)||Number(b.status==="picker_observed")-Number(a.status==="picker_observed")||pathKey(a).localeCompare(pathKey(b)));

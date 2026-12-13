@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "dataset_version": "0.1.0",
+  "dataset_version": "0.2.0",
   "as_of": "2026-12-13",
-  "scope": "Partial seed; US Kindle picker only. No claim of completeness.",
+  "scope": "Partial US Kindle picker observations; not complete. Other formats and markets unverified.",
   "sources": [
     {
       "id": "S01",
@@ -22,6 +22,18 @@
       "url": "https://nichaly.com/en/tools/categories",
       "date": "2026-12-13",
       "description": "Reference link only. Third-party tree redistribution permission not verified; no bulk data imported."
+    },
+    {
+      "id": "S04",
+      "type": "user_supplied_picker_screenshot",
+      "date": "2026-12-13",
+      "description": "B002 Business & Money subcategory dropdown; 19 visible complete choices, Processes & Infrastructure absent from displayed list. Marketplace inherited from preceding B002 details."
+    },
+    {
+      "id": "S05",
+      "type": "user_supplied_picker_screenshot",
+      "date": "2026-12-13",
+      "description": "B002 Kindle Books > Business & Money > Management & Leadership; 20 fully readable placement labels, 2 truncated. Operations Research checked; Management Science and Production & Operations unchecked in this screenshot. No saved placement or node ID established."
     }
   ],
   "categories": [
@@ -369,6 +381,306 @@
       "observed_on": "2026-12-13",
       "source_id": "S01",
       "note": "Checkbox visibly selected in B002 picker; not evidence of saved or published category."
+    },
+    {
+      "id": "US-KINDLE-0024",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Business Ethics"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0025",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Consolidation & Merger"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0026",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "General"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0027",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Industrial"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0028",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Information Management"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0029",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Knowledge Capital"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0030",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Leadership"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0031",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Management Science"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0032",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Motivational"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0033",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Negotiating"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0034",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Operations Research"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": "Checkbox checked; saving not confirmed."
+    },
+    {
+      "id": "US-KINDLE-0035",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Outsourcing"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0036",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Planning & Forecasting"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0037",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Pricing"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0038",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Production & Operations"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0039",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Quality Control"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0040",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Systems & Planning"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0041",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Teams"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0042",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Total Quality Management"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0043",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Training"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S05",
+      "note": ""
     }
   ],
   "verification_queue": [
@@ -376,31 +688,7 @@
       "book": "B002",
       "marketplace": "Amazon.com",
       "format": "kindle",
-      "search_term": "Operations Research",
-      "status": "unverified_candidate",
-      "source_id": null
-    },
-    {
-      "book": "B002",
-      "marketplace": "Amazon.com",
-      "format": "kindle",
-      "search_term": "Production & Operations Management",
-      "status": "unverified_candidate",
-      "source_id": null
-    },
-    {
-      "book": "B002",
-      "marketplace": "Amazon.com",
-      "format": "kindle",
       "search_term": "Logistics & Supply Chain Management",
-      "status": "unverified_candidate",
-      "source_id": null
-    },
-    {
-      "book": "B002",
-      "marketplace": "Amazon.com",
-      "format": "kindle",
-      "search_term": "Management Science",
       "status": "unverified_candidate",
       "source_id": null
     },
@@ -427,6 +715,96 @@
       "search_term": "Museum Administration & Muse…",
       "status": "truncated_picker_label",
       "source_id": "S01"
+    },
+    {
+      "book": null,
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "search_term": "Decision-Making & Problem Solv…",
+      "status": "truncated_picker_label",
+      "source_id": "S05"
+    },
+    {
+      "book": null,
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "search_term": "Distribution & Warehouse Mana…",
+      "status": "truncated_picker_label",
+      "source_id": "S05"
+    }
+  ],
+  "resolved_queue": [
+    {
+      "book": "B002",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "search_term": "Operations Research",
+      "status": "resolved_picker_observation",
+      "source_id": "S05",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Operations Research"
+      ]
+    },
+    {
+      "book": "B002",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "search_term": "Production & Operations Management",
+      "status": "resolved_picker_observation",
+      "source_id": "S05",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Production & Operations"
+      ]
+    },
+    {
+      "book": "B002",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "search_term": "Management Science",
+      "status": "resolved_picker_observation",
+      "source_id": "S05",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Management Science"
+      ]
+    }
+  ],
+  "branch_observations": [
+    {
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "parent_path": [
+        "Business & Money"
+      ],
+      "children": [
+        "Accounting",
+        "Biography & History",
+        "Business Development & Entrepreneurship",
+        "Business Life",
+        "Economics",
+        "Education & Reference",
+        "Finance",
+        "Industries",
+        "International",
+        "Investing",
+        "Job Hunting & Careers",
+        "Management & Leadership",
+        "Marketing & Sales",
+        "Organizational Behavior",
+        "Personal Finance",
+        "Real Estate",
+        "Skills",
+        "Taxation",
+        "Technology"
+      ],
+      "source_id": "S04",
+      "observed_on": "2026-12-13",
+      "note": "Dropdown labels only; not placement leaves."
     }
   ]
 }

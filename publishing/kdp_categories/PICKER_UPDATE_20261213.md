@@ -1,0 +1,3 @@
+# US Kindle picker update — 2026-12-13
+
+S04: 19 branch labels, not placement leaves. S05: 20 fully readable placements, 2 truncated labels queued. Observed count 43; 6 queued; historical seed unchanged. Operations Research current observed path is Business & Money > Management & Leadership > Operations Research; historical path retained for reference. Scoped recommendation override applies only to Amazon.com Kindle. B002 Operations Research checkbox observed; Management Science and Production & Operations available but unchecked in screenshot. No saved selection inferred. Existing Transportation checkbox observation remains historical evidence. No node IDs inferred. Native tests pending (10 total).
