@@ -3,3 +3,7 @@
 __pycache__/
 
 historical_local.json
+
+dashboard_local.html
+cps-kdp-filter-local.csv
+cps-*-draft.json

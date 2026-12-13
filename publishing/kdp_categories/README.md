@@ -40,3 +40,7 @@ See [V020.md](V020.md) for historical search, book recommendations and optional 
 ## v0.2.1
 
 See [V021.md](V021.md) for exact full-path recommendations and checkout-free import. This supersedes the v0.2.0 import commands.
+
+## v0.3.0 offline dashboard
+
+See [V030.md](V030.md). Run `python dashboard.py --open` after local tests. Generated HTML stays out of Git.

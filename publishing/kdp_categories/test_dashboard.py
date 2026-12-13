@@ -1,0 +1,26 @@
+import json
+import unittest
+import catalog
+import dashboard
+
+class DashboardTests(unittest.TestCase):
+    def test_seed_scopes(self):
+        data = dashboard.payload(catalog.read("historical_reference.json"))
+        self.assertEqual(data["historical_count"], 57)
+        self.assertEqual(data["observed_count"], 23)
+        self.assertEqual(sum(r["status"] == "picker_observed" for r in data["scopes"]["Amazon.com|kindle"]), 23)
+        self.assertTrue(all(r["status"] != "picker_observed" for r in data["scopes"]["Amazon.com|paperback"]))
+        self.assertEqual(len(catalog.recommend(data["scopes"]["Amazon.com|kindle"], data["profiles"]["B002"]["paths"])), 6)
+
+    def test_script_escape(self):
+        value = {"x": "</script><script>alert(1)</script>&"}
+        out = dashboard.render(value, dashboard.MARKER)
+        self.assertNotIn("<", out)
+        self.assertEqual(json.loads(out), value)
+
+    def test_template_marker(self):
+        with self.assertRaises(ValueError):
+            dashboard.render({}, "no marker")
+
+if __name__ == "__main__":
+    unittest.main()
