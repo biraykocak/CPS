@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "records": [
     {
       "book": "B002",
@@ -26,7 +26,49 @@
       "status": "picker_checked_not_saved",
       "observed_on": "2026-12-13",
       "evidence": "S05; previous Transportation observation retained as history, simultaneous selection not established."
+    },
+    {
+      "book": "B002",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Operations Research"
+      ],
+      "status": "current_title_category_observed",
+      "observed_on": "2026-12-13",
+      "evidence": "S06: KDP Details 'Your title's current categories' screenshot; title setup category list, not publication confirmation.",
+      "selection_group": "B002-US-KINDLE-20261213-S06"
+    },
+    {
+      "book": "B002",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Management Science"
+      ],
+      "status": "current_title_category_observed",
+      "observed_on": "2026-12-13",
+      "evidence": "S06: KDP Details 'Your title's current categories' screenshot; title setup category list, not publication confirmation.",
+      "selection_group": "B002-US-KINDLE-20261213-S06"
+    },
+    {
+      "book": "B002",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Management & Leadership",
+        "Production & Operations"
+      ],
+      "status": "current_title_category_observed",
+      "observed_on": "2026-12-13",
+      "evidence": "S06: KDP Details 'Your title's current categories' screenshot; title setup category list, not publication confirmation.",
+      "selection_group": "B002-US-KINDLE-20261213-S06"
     }
   ],
-  "note": "No published placement inferred. Suggested paths are produced by recommend, not recorded as selections. Individual records are timestamped observations, not a current saved selection."
+  "note": "Earlier checkbox records are retained as historical observations. For B002 Amazon.com Kindle, S06 is the latest observed current-title category set (exactly three); not proof of publication or final saved title details."
 }
