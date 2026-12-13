@@ -12,6 +12,15 @@ class DashboardTests(unittest.TestCase):
         self.assertTrue(all(r["status"] != "picker_observed" for r in data["scopes"]["Amazon.com|paperback"]))
         self.assertEqual(len(catalog.recommend(data["scopes"]["Amazon.com|kindle"], data["profiles"]["B002"]["paths"])), 6)
 
+    def test_provisional_profiles(self):
+        data = dashboard.payload(catalog.read("historical_reference.json"))
+        for book in ("B003", "B004"):
+            profile = data["profiles"][book]
+            self.assertEqual(profile["status"], "provisional_subject_profile")
+            rows = catalog.recommend(data["scopes"]["Amazon.com|kindle"], profile["paths"])
+            self.assertEqual(len(rows), 5)
+            self.assertTrue(all(r["path"][0] == "Business & Money" for _, r in rows))
+
     def test_script_escape(self):
         value = {"x": "</script><script>alert(1)</script>&"}
         out = dashboard.render(value, dashboard.MARKER)

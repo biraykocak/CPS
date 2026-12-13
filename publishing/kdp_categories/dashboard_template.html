@@ -4,7 +4,7 @@
 <title>CPS | KDP Category Explorer</title><style>
 :root{color-scheme:light;--navy:#142e45;--muted:#526476;--line:#d6e0e7;--bg:#f4f7fa;--gold:#a86b11}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,sans-serif;color:#172b3c}header{background:var(--navy);color:white;padding:24px max(20px,calc((100vw - 1300px)/2));}header h1{margin:0;font-size:25px}header p{margin:8px 0 0;color:#d5e2ec}main{max-width:1300px;margin:auto;padding:20px}.notice{border-left:4px solid var(--gold);background:#fff8e8;padding:12px;margin:0 0 16px}.metrics,.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}.metric,section{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px}.metric strong{display:block;font-size:28px;color:var(--navy)}.metric span,small{color:var(--muted)}label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}input,select,button{font:inherit;padding:8px;border:1px solid #aabaca;border-radius:5px;background:white;color:inherit}input,select{width:100%}button{cursor:pointer}button.primary{background:var(--navy);color:white;border-color:var(--navy)}button:disabled{opacity:.4;cursor:default}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.toolbar span{margin-right:auto}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}th{font-size:12px;color:var(--muted)}td:nth-child(1){min-width:260px}.observed{color:#17623d;font-weight:600}.historical{color:#8a5912}.layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(240px,1fr);gap:16px}h2{font-size:17px;margin:0 0 12px}.draft{border-bottom:1px solid var(--line);padding:10px 0;overflow-wrap:anywhere}.draft button{margin-top:5px}.empty{padding:14px;color:var(--muted)}details{margin:14px 0}summary{cursor:pointer}footer{color:var(--muted);font-size:13px;padding:18px 0}@media(max-width:850px){.layout{grid-template-columns:1fr}}
 </style></head><body>
-<header><h1>CPS | KDP Category Explorer</h1><p>v0.3.0 · Yerel kategori araştırması ve kitap bazlı aday seçimi</p></header>
+<header><h1>CPS | KDP Category Explorer</h1><p>v0.3.1 · Yerel kategori araştırması ve kitap bazlı aday seçimi</p></header>
 <main><p class="notice">Tarihsel kayıtlar güncel KDP seçilebilirliği anlamına gelmez. Pazarı ve formatı bilinmeyen kayıtlar ayrı işaretlenir. Panel Amazon hesabına bağlanmaz ve yayın işlemi yapmaz.</p>
 <div class="metrics"><div class="metric"><strong id="hist"></strong><span>Tarihsel kategori yerleşimi</span></div><div class="metric"><strong id="obs"></strong><span>Seçili pazarda / formatta gözlem</span></div><div class="metric"><strong id="shown"></strong><span>Filtreye uyan benzersiz yol</span></div></div>
 <div class="filters">
@@ -19,7 +19,7 @@
 </div>
 <div class="layout"><section><h2>Kategori sonuçları</h2><div class="toolbar"><span id="pageinfo" aria-live="polite"></span><button id="prev">Önceki</button><button id="next">Sonraki</button><button id="csv">Filtreyi CSV aktar</button></div>
 <div class="tablewrap"><table><thead><tr><th>Kategori yolu</th><th>Kanıt</th><th>Tarihsel ID</th><th>Puan</th><th>Aday</th></tr></thead><tbody id="results"></tbody></table></div></section>
-<section><h2>Kitap için adaylar (en fazla 3)</h2><p><small>Bu oturumdaki adaylar. Seçim KDP'de kaydedilmez veya doğrulanmaz. Sayfayı kapatmadan JSON olarak saklayın.</small></p><div id="drafts"></div><div class="toolbar"><button class="primary" id="export">Adayları JSON aktar</button><button id="clear">Temizle</button></div><details><summary>Önceki eşleştirme kayıtları</summary><div id="mappings"></div></details></section></div>
+<section><h2>Kitap için adaylar (en fazla 3)</h2><p><small>Bu oturumdaki adaylar. Seçim KDP'de kaydedilmez veya doğrulanmaz. JSON olarak saklayıp daha sonra yeniden açabilirsiniz.</small></p><div id="drafts"></div><div class="toolbar"><button class="primary" id="export">Adayları JSON aktar</button><button id="clear">Temizle</button><button id="restore">JSON içe aktar</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><p id="importMessage" role="status" aria-live="polite"></p></div><details><summary>Önceki eşleştirme kayıtları</summary><div id="mappings"></div></details></section></div>
 <footer id="source"></footer></main>
 <script id="dataset" type="application/json">__CPS_DATA_PLACEHOLDER__</script>
 <script>
@@ -32,7 +32,7 @@ const state={page:0,filtered:[],drafts:new Map()};
 const size=40;
 function option(el,value,title){const o=document.createElement("option");o.value=value;o.textContent=title;el.append(o)}
 function choices(el,values,title){const old=el.value;el.replaceChildren();option(el,"",title);values.forEach(v=>option(el,v,v));if(values.includes(old))el.value=old}
-Object.entries(data.profiles).forEach(([key,p])=>option($("book"),key,key+" — "+p.title));
+Object.entries(data.profiles).forEach(([key,p])=>option($("book"),key,key+" — "+p.title+(p.status==="provisional_subject_profile"?" [geçici]":"")));
 $("book").value=data.profiles.B002?"B002":Object.keys(data.profiles)[0];
 data.markets.forEach(m=>option($("market"),m,m));$("market").value="Amazon.com";
 $("hist").textContent=data.historical_count.toLocaleString("tr-TR");
@@ -55,10 +55,37 @@ const picks=selected();for(const r of state.filtered.slice(start,start+size)){co
 drawDrafts()}
 function drawDrafts(){const el=$("drafts");el.replaceChildren();const picks=selected();if(!picks.length){const p=document.createElement("p");p.className="empty";p.textContent="Henüz aday seçilmedi.";el.append(p)}picks.forEach((r,i)=>{const d=document.createElement("div");d.className="draft";const t=document.createElement("div");t.textContent=pathKey(r);const s=document.createElement("small");s.textContent=label(r);const b=document.createElement("button");b.textContent="Kaldır";b.onclick=()=>{picks.splice(i,1);draw()};d.append(t,s,document.createElement("br"),b);el.append(d)});$("export").disabled=picks.length===0;$("clear").disabled=picks.length===0;
 const m=$("mappings");m.replaceChildren();const records=data.mappings.filter(r=>r.book===$("book").value&&r.marketplace===$("market").value&&r.format===$("fmt").value);for(const r of records){const p=document.createElement("p");p.textContent=r.path.join(" > ")+" | "+r.status;m.append(p)}if(!records.length)m.textContent="Bu kapsamda kayıt yok."}
+function validateDraft(obj,dataset){
+ if(!obj||obj.schema_version!==1||obj.status!=="draft_not_saved_in_kdp")throw Error("Geçersiz aday dosyası");
+ if(obj.source_commit!==dataset.source.commit)throw Error("Kaynak sürümü farklı; yeniden aday seçin");
+ if(!Object.prototype.hasOwnProperty.call(dataset.profiles,obj.book)||!dataset.markets.includes(obj.marketplace)||!["kindle","paperback","hardcover"].includes(obj.format))throw Error("Kitap, pazar veya format geçersiz");
+ if(!Array.isArray(obj.candidates)||obj.candidates.length<1||obj.candidates.length>3)throw Error("1–3 aday gerekli");
+ const rows=dataset.scopes[obj.marketplace+"|"+obj.format]||[],used=new Set(),restored=[];
+ for(const c of obj.candidates){
+  if(!c||!Array.isArray(c.path)||!c.path.length||!c.path.every(p=>typeof p==="string"&&p.length))throw Error("Geçersiz kategori yolu");
+  const key=JSON.stringify(c.path);
+  if(used.has(key))throw Error("Tekrarlanan kategori yolu");
+  const row=rows.find(r=>JSON.stringify(r.path)===key);
+  if(!row)throw Error("Güncel yerel katalogda bulunmayan aday: "+c.path.join(" > "));
+  used.add(key);restored.push(row);
+ }
+ return {book:obj.book,marketplace:obj.marketplace,format:obj.format,rows:restored};
+}
 function save(filename,type,content){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement("a");a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function csvCell(v){let s=String(v??"");if(/^[\s]*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
 $("csv").onclick=()=>{const rows=[["path","marketplace_requested","format_requested","status","observed_id","historical_ids","editorial_score"],...state.filtered.map(r=>[pathKey(r),$("market").value,$("fmt").value,r.status,r.observed_id,r.reference_ids.join(";"),weight(r)])];save("cps-kdp-filter-local.csv","text/csv;charset=utf-8","\ufeff"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n"))};
 $("export").onclick=()=>{const obj={schema_version:1,book:$("book").value,marketplace:$("market").value,format:$("fmt").value,status:"draft_not_saved_in_kdp",source_commit:data.source.commit,candidates:selected().map(r=>({path:r.path,evidence_status:r.status,observed_id:r.observed_id,historical_ids:r.reference_ids,editorial_score:weight(r),live_confirmation_required:true}))};save("cps-"+obj.book+"-"+obj.format+"-draft.json","application/json",JSON.stringify(obj,null,2))};
+$("restore").onclick=()=>$("restoreFile").click();
+$("restoreFile").onchange=async()=>{const file=$("restoreFile").files[0];if(!file)return;try{
+ if(file.size>131072)throw Error("Aday dosyası 128 KB sınırını aşıyor");
+ const obj=validateDraft(JSON.parse(await file.text()),data);
+ const key=[obj.book,obj.marketplace,obj.format].join("|");
+ const old=state.drafts.get(key)||[];
+ if(old.length&&JSON.stringify(old.map(r=>r.path))!==JSON.stringify(obj.rows.map(r=>r.path))&&!confirm("Bu kitap ve format için mevcut adaylar değiştirilsin mi?")){$("importMessage").textContent="İçe aktarma iptal edildi.";return}
+ $("book").value=obj.book;$("market").value=obj.marketplace;$("fmt").value=obj.format;
+ state.drafts.set(key,obj.rows);$("query").value="";$("root").value="";$("branch").value="";$("status").value="";$("mode").value="all";levels();refresh();
+ $("importMessage").textContent=obj.rows.length+" aday geri yüklendi; kanıt ve ID bilgileri mevcut katalogdan alındı. KDP'ye kaydedilmedi.";
+ }catch(e){$("importMessage").textContent="İçe aktarma başarısız: "+e.message}finally{$("restoreFile").value=""}};
 $("clear").onclick=()=>{selected().splice(0);draw()};$("prev").onclick=()=>{state.page--;draw()};$("next").onclick=()=>{state.page++;draw()};
 for(const id of ["market","fmt"])$(id).onchange=()=>{levels();refresh()};$("root").onchange=()=>{branches();refresh()};for(const id of ["branch","status","mode","book"])$(id).onchange=()=>refresh();$("query").oninput=()=>refresh();levels();refresh();
 </script></body></html>

@@ -37,8 +37,12 @@ def main():
     args = p.parse_args()
     ref = json.loads(args.reference.read_text(encoding="utf-8"))
     data = payload(ref)
-    if args.output.resolve() in {args.reference.resolve(), (ROOT / "dashboard_template.html").resolve()}:
-        p.error("Output must not overwrite source or template")
+    output = args.output.resolve()
+    protected = {args.reference.resolve(), *(p.resolve() for p in ROOT.iterdir() if p.suffix.lower() in {".py", ".json", ".md"}), (ROOT / "dashboard_template.html").resolve()}
+    if output.suffix.lower() != ".html" or output in protected:
+        p.error("Output must be an HTML file, not a source or template")
+    if output.exists() and "CPS | KDP Category Explorer" not in output.read_text(encoding="utf-8")[:2048]:
+        p.error("Refusing to overwrite an unrelated existing file")
     args.output.write_text(render(data, (ROOT / "dashboard_template.html").read_text(encoding="utf-8")), encoding="utf-8")
     print(f"Built dashboard: {args.output.resolve()}")
     print(f"{data['historical_count']} historical placements; {data['observed_count']} picker observations. No live KDP connection.")

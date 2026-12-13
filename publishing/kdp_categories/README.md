@@ -44,3 +44,7 @@ See [V021.md](V021.md) for exact full-path recommendations and checkout-free imp
 ## v0.3.0 offline dashboard
 
 See [V030.md](V030.md). Run `python dashboard.py --open` after local tests. Generated HTML stays out of Git.
+
+## v0.3.1 draft restore and provisional profiles
+
+See [V031.md](V031.md). No live KDP connection or publication authority.

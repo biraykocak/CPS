@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "books": {
     "B001": {
       "title": "Inventory Management: Decision-Making Through Case Studies",
@@ -20,7 +20,31 @@
         "Business & Money > Management & Leadership > Planning & Forecasting": 2,
         "Business & Money > Industries > Transportation": 1
       }
+    },
+    "B003": {
+      "title": "Supply chain resilience (working scope)",
+      "status": "provisional_subject_profile",
+      "paths": {
+        "Business & Money > Management & Leadership > Risk Assessment": 5,
+        "Business & Money > Management & Leadership > Management Science": 4,
+        "Business & Money > Processes & Infrastructure > Operations Research": 4,
+        "Business & Money > Management & Leadership > Planning & Forecasting": 3,
+        "Business & Money > Management & Leadership > Strategy & Competition": 2
+      },
+      "source": "2026-12-13 B004 recovery checkpoint scope boundaries; B003 RC10 private integration register. Subject only, not final title."
+    },
+    "B004": {
+      "title": "Warehouse operations (working scope)",
+      "status": "provisional_subject_profile",
+      "paths": {
+        "Business & Money > Management & Leadership > Distribution & Warehouse Management": 5,
+        "Business & Money > Management & Leadership > Production & Operations": 4,
+        "Business & Money > Processes & Infrastructure > Operations Research": 3,
+        "Business & Money > Management & Leadership > Management Science": 3,
+        "Business & Money > Management & Leadership > Planning & Forecasting": 2
+      },
+      "source": "2026-12-13 B004 recovery checkpoint: warehouse-internal decision workbook, full production blocked. Subject only, not final title."
     }
   },
-  "note": "Editorial relevance weights on exact full paths; not sales estimates. All placements require live picker confirmation."
+  "note": "Editorial relevance weights on exact full paths; not sales estimates. B003/B004 provisional subject profiles, no final title or publication approval. All placements require live picker confirmation."
 }
