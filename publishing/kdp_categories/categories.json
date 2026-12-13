@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "dataset_version": "0.1.0",
+  "as_of": "2026-12-13",
+  "scope": "Partial seed; US Kindle picker only. No claim of completeness.",
+  "sources": [
+    {
+      "id": "S01",
+      "type": "user_supplied_picker_screenshot",
+      "date": "2026-12-13",
+      "description": "B002 Kindle category picker, Business & Money > Industries. Marketplace from preceding B002 Details screenshot: Amazon.com; no account identifiers or screenshot bytes stored."
+    },
+    {
+      "id": "S02",
+      "type": "official_guidance",
+      "url": "https://kdp.amazon.com/en_US/help/topic/G200652170",
+      "date": "2026-12-13"
+    },
+    {
+      "id": "S03",
+      "type": "discovery_tool",
+      "url": "https://nichaly.com/en/tools/categories",
+      "date": "2026-12-13",
+      "description": "Reference link only. Third-party tree redistribution permission not verified; no bulk data imported."
+    }
+  ],
+  "categories": [
+    {
+      "id": "US-KINDLE-0001",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Agriculture"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0002",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Automobile Industry"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0003",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Banks & Banking"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0004",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Consulting"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0005",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Customer Relations"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0006",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Fashion & Textile"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0007",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Financial Services"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0008",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "General"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0009",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Healthcare"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0010",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Hospitality, Travel & Tourism"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0011",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Information Management"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0012",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Manufacturing"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0013",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Media & Communications"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0014",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Natural Resource Extraction"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0015",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Oil & Energy"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0016",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Park & Recreation Management"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0017",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Performing Arts"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0018",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Pharmaceutical & Biotechnology"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0019",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Purchasing & Buying"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0020",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Restaurant & Food"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0021",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Retailing"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0022",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Service"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": ""
+    },
+    {
+      "id": "US-KINDLE-0023",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Transportation"
+      ],
+      "node_id": null,
+      "status": "picker_observed",
+      "observed_on": "2026-12-13",
+      "source_id": "S01",
+      "note": "Checkbox visibly selected in B002 picker; not evidence of saved or published category."
+    }
+  ],
+  "verification_queue": [
+    {
+      "book": "B002",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "search_term": "Operations Research",
+      "status": "unverified_candidate",
+      "source_id": null
+    },
+    {
+      "book": "B002",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "search_term": "Production & Operations Management",
+      "status": "unverified_candidate",
+      "source_id": null
+    },
+    {
+      "book": "B002",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "search_term": "Logistics & Supply Chain Management",
+      "status": "unverified_candidate",
+      "source_id": null
+    },
+    {
+      "book": "B002",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "search_term": "Management Science",
+      "status": "unverified_candidate",
+      "source_id": null
+    },
+    {
+      "book": "B002",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "search_term": "Optimization",
+      "status": "unverified_candidate",
+      "source_id": null
+    },
+    {
+      "book": null,
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "search_term": "Human Resources & Personnel M…",
+      "status": "truncated_picker_label",
+      "source_id": "S01"
+    },
+    {
+      "book": null,
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "search_term": "Museum Administration & Muse…",
+      "status": "truncated_picker_label",
+      "source_id": "S01"
+    }
+  ]
+}
