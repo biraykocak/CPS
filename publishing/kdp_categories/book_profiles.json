@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "books": {
+    "B001": {
+      "title": "Inventory Management: Decision-Making Through Case Studies",
+      "terms": {
+        "Distribution & Warehouse Management": 4,
+        "Planning & Forecasting": 4,
+        "Production & Operations": 3,
+        "Operations Research": 2
+      }
+    },
+    "B002": {
+      "title": "Supply Chain Optimization: Decision-Making Through Case Studies",
+      "terms": {
+        "Operations Research": 5,
+        "Production & Operations": 4,
+        "Management Science": 4,
+        "Distribution & Warehouse Management": 2,
+        "Planning & Forecasting": 2,
+        "Transportation": 1
+      }
+    }
+  },
+  "note": "Editorial relevance weights, not sales estimates. B003/B004 not assigned without verified scope. All placements require live picker confirmation."
+}

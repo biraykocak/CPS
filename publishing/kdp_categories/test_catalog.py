@@ -1,0 +1,31 @@
+import unittest
+import catalog
+
+class CatalogueTests(unittest.TestCase):
+    def setUp(self):
+        self.ref = catalog.read("historical_reference.json")
+
+    def test_seed(self):
+        self.assertEqual(catalog.validate_reference(self.ref), 57)
+
+    def test_observed_not_overwritten(self):
+        rows = catalog.catalogue(self.ref, "Amazon.com", "kindle")
+        r = next(r for r in rows if r["path"] == ["Business & Money", "Industries", "Transportation"])
+        self.assertEqual(r["status"], "picker_observed")
+        self.assertIsNone(r["observed_id"])
+        self.assertIn("271576011", r["reference_ids"])
+
+    def test_unknown_format(self):
+        rows = catalog.catalogue(self.ref, "Amazon.com", "paperback")
+        self.assertTrue(all(r["status"] == "historical_reference_scope_unknown" for r in rows))
+
+    def test_b002(self):
+        rows = catalog.catalogue(self.ref, "Amazon.com", "kindle")
+        terms = catalog.read("book_profiles.json")["books"]["B002"]["terms"]
+        ranked = catalog.recommend(rows, terms)
+        self.assertEqual(ranked[0][1]["path"][-1], "Operations Research")
+        self.assertEqual({r["path"][-1] for _, r in ranked[:3]},
+                         {"Operations Research", "Production & Operations", "Management Science"})
+
+if __name__ == "__main__":
+    unittest.main()

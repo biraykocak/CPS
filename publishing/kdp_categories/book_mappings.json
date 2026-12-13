@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "book": "B002",
+      "marketplace": "Amazon.com",
+      "format": "kindle",
+      "path": [
+        "Business & Money",
+        "Industries",
+        "Transportation"
+      ],
+      "status": "picker_checked_not_saved",
+      "observed_on": "2026-12-13",
+      "evidence": "B002 picker screenshot, v0.1.0 S01"
+    }
+  ],
+  "note": "No published placement inferred. Suggested paths are produced by recommend, not recorded as selections."
+}

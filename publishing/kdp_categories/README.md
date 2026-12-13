@@ -32,3 +32,7 @@ Record each placement's exact full path, marketplace, format, observation date a
 Sources: [KDP official guidance](https://kdp.amazon.com/en_US/help/topic/G200652170); [Nichaly discovery tool](https://nichaly.com/en/tools/categories) (reference only). Nichaly describes a 7,462-category US picker capture; no permission to redistribute its complete dataset has been verified, and the complete tree is not included. Do not scrape authenticated endpoints, store credentials or copy restricted datasets. Import only authorized data or independently observed category facts with provenance.
 
 No CPS engine integration, publishing authorization, or KDP account change is implied by this reference.
+
+## v0.2.0 historical reference layer
+
+See [V020.md](V020.md) for historical search, book recommendations and optional local import. Existing observed-only SQLite workflow remains unchanged.
