@@ -36,3 +36,7 @@ No CPS engine integration, publishing authorization, or KDP account change is im
 ## v0.2.0 historical reference layer
 
 See [V020.md](V020.md) for historical search, book recommendations and optional local import. Existing observed-only SQLite workflow remains unchanged.
+
+## v0.2.1
+
+See [V021.md](V021.md) for exact full-path recommendations and checkout-free import. This supersedes the v0.2.0 import commands.

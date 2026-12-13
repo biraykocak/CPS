@@ -15,8 +15,8 @@ def upstream_import(directory, output):
     directory = Path(directory).resolve()
     def git(*args):
         return subprocess.check_output(["git", "-C", str(directory), *args], text=True, encoding="utf-8").strip()
-    if git("rev-parse", "HEAD") != PIN:
-        raise ValueError("Upstream checkout does not match pinned commit")
+    if git("rev-parse", "--verify", PIN + "^{commit}") != PIN:
+        raise ValueError("Pinned upstream commit is unavailable")
     files = git("ls-tree", "-r", "--name-only", PIN, "flat").splitlines()
     rows = {}
     for f in files:
@@ -73,10 +73,10 @@ def catalogue(reference, marketplace, fmt):
         result[path] = {"path": list(path), "status": "picker_observed", "reference_ids": sorted(grouped.get(path, set())), "observed_id": r["node_id"]}
     return list(result.values())
 
-def recommend(rows, terms):
+def recommend(rows, paths):
     scored = []
     for r in rows:
-        score = terms.get(r["path"][-1], 0)
+        score = paths.get(" > ".join(r["path"]), 0)
         if score:
             scored.append((score, r))
     return sorted(scored, key=lambda item: (-item[0], item[1]["status"] != "picker_observed", item[1]["path"]))
@@ -89,7 +89,8 @@ def show(row, score=None):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--reference", default=str(ROOT / "historical_reference.json"))
+    local = ROOT / "historical_local.json"
+    p.add_argument("--reference", default=str(local if local.is_file() else ROOT / "historical_reference.json"))
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("validate")
     i = sub.add_parser("import-upstream")
@@ -118,7 +119,7 @@ def main():
         profiles = read("book_profiles.json")["books"]
         if a.query not in profiles:
             p.error("Unknown book profile; add verified subject terms first")
-        matches = recommend(rows, profiles[a.query]["terms"])
+        matches = recommend(rows, profiles[a.query]["paths"])
         for score, row in matches:
             show(row, score)
     print("Verify availability in the live KDP picker before selection.")

@@ -21,11 +21,28 @@ class CatalogueTests(unittest.TestCase):
 
     def test_b002(self):
         rows = catalog.catalogue(self.ref, "Amazon.com", "kindle")
-        terms = catalog.read("book_profiles.json")["books"]["B002"]["terms"]
+        terms = catalog.read("book_profiles.json")["books"]["B002"]["paths"]
         ranked = catalog.recommend(rows, terms)
         self.assertEqual(ranked[0][1]["path"][-1], "Operations Research")
         self.assertEqual({r["path"][-1] for _, r in ranked[:3]},
                          {"Operations Research", "Production & Operations", "Management Science"})
+
+    def test_full_path_disambiguation(self):
+        rows = catalog.catalogue(self.ref, "Amazon.com", "kindle")
+        for path in [
+            ["Antiques & Collectibles", "Transportation"],
+            ["Engineering & Transportation", "Engineering", "Civil & Environmental", "Transportation"],
+            ["Medical Books", "Medicine", "Transportation"],
+            ["Science & Math", "Operations Research"],
+        ]:
+            rows.append({"path": path, "status": "historical_reference_scope_unknown",
+                         "reference_ids": ["999"], "observed_id": None})
+        profiles = catalog.read("book_profiles.json")["books"]
+        for book in ("B001", "B002"):
+            ranked = catalog.recommend(rows, profiles[book]["paths"])
+            self.assertTrue(ranked)
+            self.assertTrue(all(r["path"][0] == "Business & Money" for _, r in ranked))
+        self.assertEqual(len(catalog.recommend(rows, profiles["B002"]["paths"])), 6)
 
 if __name__ == "__main__":
     unittest.main()
