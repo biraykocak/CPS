@@ -1,6 +1,8 @@
 """Generate an offline, read-only CPS KDP category browser."""
 import argparse
 import json
+import os
+import tempfile
 import webbrowser
 from pathlib import Path
 import catalog
@@ -31,6 +33,42 @@ def render(data, template):
     encoded = encoded.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     return template.replace(MARKER, encoded)
 
+def write_dashboard(output, content, reference):
+    """Reject unrelated files and replace a generated dashboard atomically."""
+    target = Path(output).expanduser()
+    if target.is_symlink():
+        raise ValueError("Refusing symbolic-link HTML output")
+    target = target.resolve()
+    protected = {Path(reference).resolve(), *(p.resolve() for p in ROOT.iterdir()
+                  if p.suffix.lower() in {".py", ".json", ".md"}),
+                  (ROOT / "dashboard_template.html").resolve()}
+    if target.suffix.lower() != ".html" or target in protected:
+        raise ValueError("Output must be an HTML file, not a source or template")
+    if not target.parent.is_dir():
+        raise ValueError("Output parent directory does not exist")
+    if target.exists():
+        if not target.is_file() or target.stat().st_nlink > 1:
+            raise ValueError("Output must be a regular, non-hard-linked file")
+        try:
+            with target.open(encoding="utf-8") as existing:
+                prefix = existing.read(2048)
+        except UnicodeError as exc:
+            raise ValueError("Refusing to overwrite non-UTF-8 output") from exc
+        if "<title>CPS | KDP Category Explorer</title>" not in prefix:
+            raise ValueError("Refusing to overwrite an unrelated existing file")
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="",
+                                         dir=target.parent, suffix=".tmp",
+                                         prefix=".cps-dashboard-", delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(content)
+        os.replace(temporary, target)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+    return target
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     local = ROOT / "historical_local.json"
@@ -40,17 +78,14 @@ def main():
     args = p.parse_args()
     ref = json.loads(args.reference.read_text(encoding="utf-8"))
     data = payload(ref)
-    output = args.output.resolve()
-    protected = {args.reference.resolve(), *(p.resolve() for p in ROOT.iterdir() if p.suffix.lower() in {".py", ".json", ".md"}), (ROOT / "dashboard_template.html").resolve()}
-    if output.suffix.lower() != ".html" or output in protected:
-        p.error("Output must be an HTML file, not a source or template")
-    if output.exists() and "CPS | KDP Category Explorer" not in output.read_text(encoding="utf-8")[:2048]:
-        p.error("Refusing to overwrite an unrelated existing file")
-    args.output.write_text(render(data, (ROOT / "dashboard_template.html").read_text(encoding="utf-8")), encoding="utf-8")
-    print(f"Built dashboard: {args.output.resolve()}")
+    try:
+        output = write_dashboard(args.output, render(data, (ROOT / "dashboard_template.html").read_text(encoding="utf-8")), args.reference)
+    except (OSError, ValueError) as exc:
+        p.error(str(exc))
+    print(f"Built dashboard: {output}")
     print(f"{data['historical_count']} historical placements; {data['observed_count']} picker observations. No live KDP connection.")
     if args.open:
-        webbrowser.open(args.output.resolve().as_uri())
+        webbrowser.open(output.as_uri())
 
 if __name__ == "__main__":
     main()
