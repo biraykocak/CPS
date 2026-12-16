@@ -3,6 +3,7 @@
 Historical references and pending title-details evidence must not certify picker rows.
 """
 from datetime import date
+from policy import resolve_paths
 
 FORMATS = frozenset(("kindle", "paperback", "hardcover"))
 PICKER_SOURCE = "user_supplied_picker_screenshot"
@@ -162,6 +163,7 @@ def validate_editorial(profiles, mappings, observed):
             for old, new in obj(overrides, "override map").items():
                 require(old in paths, "Override source absent from profile")
                 path(string(new, "override target").split(" > "), "override target")
+            resolve_paths(profile, *parts)
     for row in observed["verification_queue"] + observed["resolved_queue"]:
         require(row.get("book") is None or row["book"] in books, "Unknown queue book")
     known = {(*scope(r, "category"), tuple(r["path"])) for r in observed["categories"]}
