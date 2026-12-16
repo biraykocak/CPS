@@ -17,7 +17,7 @@
 <div><label for="status">Kanıt durumu</label><select id="status"><option value="">Tümü</option><option value="picker_observed">KDP ekranında görülmüş</option><option value="historical_reference_scope_unknown">Tarihsel / kapsam bilinmiyor</option></select></div>
 <div><label for="query">Yol veya kategori ID ara</label><input id="query" type="search" placeholder="Operations Research"></div>
 </div>
-<div class="layout"><section><h2>Kategori sonuçları</h2><div class="toolbar"><span id="pageinfo" aria-live="polite"></span><button id="prev">Önceki</button><button id="next">Sonraki</button><button id="csv">Filtreyi CSV aktar</button></div>
+<div class="layout"><section><h2>Kategori sonuçları</h2><div class="toolbar"><span id="pageinfo" aria-live="polite"></span><span id="profileWarnings" role="status"></span><button id="prev">Önceki</button><button id="next">Sonraki</button><button id="csv">Filtreyi CSV aktar</button></div>
 <div class="tablewrap"><table><thead><tr><th>Kategori yolu</th><th>Kanıt</th><th>Tarihsel ID</th><th>Puan</th><th>Aday</th></tr></thead><tbody id="results"></tbody></table></div></section>
 <section><h2>Kitap için adaylar (en fazla 3)</h2><p><small>Bu oturumdaki adaylar. Seçim KDP'de kaydedilmez veya doğrulanmaz. JSON olarak saklayıp daha sonra yeniden açabilirsiniz.</small></p><div id="drafts"></div><div class="toolbar"><button class="primary" id="export">Adayları JSON aktar</button><button id="clear">Temizle</button><button id="restore">JSON içe aktar</button><input id="restoreFile" type="file" accept=".json,application/json" hidden><p id="importMessage" role="status" aria-live="polite"></p></div><details><summary>Önceki eşleştirme kayıtları</summary><div id="mappings"></div></details></section></div>
 <footer id="source"></footer></main>
@@ -43,10 +43,34 @@ const draftKey=()=>[$("book").value,scope()].join("|");
 function selected(){const key=draftKey();if(!state.drafts.has(key))state.drafts.set(key,[]);return state.drafts.get(key)}
 function levels(){const rows=scopeRows();choices($("root"),[...new Set(rows.map(r=>r.path[0]))].sort(),"Tümü");branches()}
 function branches(){const root=$("root").value;const rows=scopeRows().filter(r=>!root||r.path[0]===root);choices($("branch"),[...new Set(rows.map(r=>r.path[1]).filter(Boolean))].sort(),"Tümü")}
-function weight(r){const profile=data.profiles[$("book").value]||{},paths={...profile.paths};for(const [old,next] of Object.entries(profile.scoped_path_overrides?.[scope()]||{})){if(Object.prototype.hasOwnProperty.call(paths,old)){paths[next]=paths[old];delete paths[old]}}return paths[pathKey(r)]||0}
-function refresh(reset=true){if(reset)state.page=0;const rows=scopeRows();const q=$("query").value.trim().toLowerCase(),root=$("root").value,branch=$("branch").value,status=$("status").value;
-state.filtered=rows.filter(r=>($("mode").value!=="recommend"||weight(r)>0)&&(!root||r.path[0]===root)&&(!branch||r.path[1]===branch)&&(!status||r.status===status)&&(!q||pathKey(r).toLowerCase().includes(q)||r.reference_ids.some(id=>id.includes(q))||String(r.observed_id||"").includes(q)));
-state.filtered.sort((a,b)=>($("mode").value==="recommend"?weight(b)-weight(a):0)||Number(b.status==="picker_observed")-Number(a.status==="picker_observed")||pathKey(a).localeCompare(pathKey(b)));
+function weight(r){
+ const paths=data.effective_profiles[scope()]?.[$("book").value]||{};
+ return Object.prototype.hasOwnProperty.call(paths,pathKey(r))?paths[pathKey(r)]:0;
+}
+function fold(value){return Array.from(value,c=>data.fold_table[c]??c).join("")}
+function queryText(value){return fold(value.replace(/^[ \t\r\n\v\f]+|[ \t\r\n\v\f]+$/g,""))}
+function compareText(a,b){
+ const x=Array.from(a),y=Array.from(b);
+ for(let i=0;i<Math.min(x.length,y.length);i++){
+  const delta=x[i].codePointAt(0)-y[i].codePointAt(0);
+  if(delta)return delta;
+ }
+ return x.length-y.length;
+}
+function comparePath(a,b){
+ for(let i=0;i<Math.min(a.length,b.length);i++){
+  const delta=compareText(a[i],b[i]);if(delta)return delta;
+ }
+ return a.length-b.length;
+}
+function matches(r,q){
+ return fold(pathKey(r)).includes(q)||r.reference_ids.some(id=>fold(id).includes(q))||fold(String(r.observed_id??"")).includes(q);
+}
+function refresh(reset=true){if(reset)state.page=0;const rows=scopeRows();const q=queryText($("query").value),root=$("root").value,branch=$("branch").value,status=$("status").value;
+state.filtered=rows.filter(r=>($("mode").value!=="recommend"||weight(r)>0)&&(!root||r.path[0]===root)&&(!branch||r.path[1]===branch)&&(!status||r.status===status)&&matches(r,q));
+state.filtered.sort((a,b)=>($("mode").value==="recommend"?weight(b)-weight(a):0)||Number(b.status==="picker_observed")-Number(a.status==="picker_observed")||comparePath(a.path,b.path));
+const missing=data.profile_warnings[scope()]?.[$("book").value]||[];
+$("profileWarnings").textContent=$("mode").value==="recommend"&&missing.length?"Katalogda bulunmayan profil yolları: "+missing.join("; "):"";
 $("obs").textContent=rows.filter(r=>r.status==="picker_observed").length;$("shown").textContent=state.filtered.length.toLocaleString("tr-TR");draw()}
 function cell(tr,value,cls){const td=document.createElement("td");td.textContent=value;if(cls)td.className=cls;tr.append(td);return td}
 function draw(){const total=state.filtered.length;state.page=Math.max(0,Math.min(state.page,Math.max(0,Math.ceil(total/size)-1)));const start=state.page*size;const tbody=$("results");tbody.replaceChildren();
