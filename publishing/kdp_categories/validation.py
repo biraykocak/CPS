@@ -3,7 +3,6 @@
 Historical references and pending title-details evidence must not certify picker rows.
 """
 from datetime import date
-import re
 
 FORMATS = frozenset(("kindle", "paperback", "hardcover"))
 PICKER_SOURCE = "user_supplied_picker_screenshot"
@@ -44,7 +43,9 @@ def path(value, label, minimum=2):
 
 def scope(row, label):
     market = string(row.get("marketplace"), label + ".marketplace")
-    require(re.fullmatch(r"Amazon\\.[A-Za-z]+(?:\\.[A-Za-z]+)*", market) is not None,
+    parts = market.split(".")
+    require(len(parts) >= 2 and parts[0] == "Amazon" and
+            all(part.isascii() and part.isalpha() for part in parts[1:]),
             f"{label}: invalid marketplace")
     fmt = string(row.get("format"), label + ".format")
     require(fmt in FORMATS, f"{label}: unsupported format")
