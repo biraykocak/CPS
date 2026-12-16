@@ -43,7 +43,7 @@ def check_database(conn):
     if app_id not in (0, APPLICATION_ID):
         raise ValueError("Refusing a database owned by another application")
     objects = conn.execute(
-        "SELECT type, name, sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'"
+        "SELECT type, name, sql FROM sqlite_master WHERE substr(name, 1, 7) <> 'sqlite_'"
     ).fetchall()
     if len(objects) != 1 or objects[0][:2] != ("table", "categories"):
         raise ValueError("Refusing unrelated or unexpected database schema")
