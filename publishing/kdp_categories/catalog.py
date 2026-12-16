@@ -4,7 +4,9 @@ import json
 import subprocess
 from pathlib import Path
 from category_db import load as load_observed
-from validation import validate_editorial
+from validation import validate_editorial, FORMATS
+from policy import resolve_paths, missing_paths, match_row, query_text, row_key
+import sys
 
 ROOT = Path(__file__).resolve().parent
 PIN = "fa58136bb7113d45aa29711f815d39abef240a36"
@@ -75,11 +77,7 @@ def catalogue(reference, marketplace, fmt):
     return list(result.values())
 
 def profile_paths(profile, marketplace, fmt):
-    paths = dict(profile["paths"])
-    for old, new in profile.get("scoped_path_overrides", {}).get(marketplace + "|" + fmt, {}).items():
-        if old in paths:
-            paths[new] = paths.pop(old)
-    return paths
+    return resolve_paths(profile, marketplace, fmt)
 
 def recommend(rows, paths):
     scored = []
@@ -87,7 +85,7 @@ def recommend(rows, paths):
         score = paths.get(" > ".join(r["path"]), 0)
         if score:
             scored.append((score, r))
-    return sorted(scored, key=lambda item: (-item[0], item[1]["status"] != "picker_observed", item[1]["path"]))
+    return sorted(scored, key=lambda item: (-item[0], *row_key(item[1])))
 
 def show(row, score=None):
     prefix = f"{score} | " if score is not None else ""
@@ -108,7 +106,7 @@ def main():
         q = sub.add_parser(name)
         q.add_argument("query")
         q.add_argument("--marketplace", default="Amazon.com")
-        q.add_argument("--format", choices=["kindle", "paperback", "hardcover"], default="kindle")
+        q.add_argument("--format", choices=sorted(FORMATS), default="kindle")
     a = p.parse_args()
     if a.cmd == "import-upstream":
         upstream_import(a.directory, a.output)
@@ -122,14 +120,20 @@ def main():
         return
     rows = catalogue(ref, a.marketplace, a.format)
     if a.cmd == "search":
-        matches = [r for r in rows if a.query.casefold() in " > ".join(r["path"]).casefold()]
-        for row in sorted(matches, key=lambda r: (r["status"] != "picker_observed", r["path"])):
+        matches = [r for r in rows if match_row(r, query_text(a.query))]
+        for row in sorted(matches, key=row_key):
             show(row)
     else:
         profiles = read("book_profiles.json")["books"]
         if a.query not in profiles:
             p.error("Unknown book profile; add verified subject terms first")
-        matches = recommend(rows, profile_paths(profiles[a.query], a.marketplace, a.format))
+        try:
+            paths = profile_paths(profiles[a.query], a.marketplace, a.format)
+        except ValueError as exc:
+            p.error(str(exc))
+        for missing in missing_paths(rows, paths):
+            print("WARNING: profile path absent from this catalogue: " + missing, file=sys.stderr)
+        matches = recommend(rows, paths)
         for score, row in matches:
             show(row, score)
     print("Verify availability in the live KDP picker before selection.")
