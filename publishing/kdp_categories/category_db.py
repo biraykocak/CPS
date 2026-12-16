@@ -5,6 +5,7 @@ import sqlite3
 from contextlib import closing
 from pathlib import Path
 from validation import FORMATS, validate_observed
+from policy import fold, query_text
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "categories.json"
@@ -92,10 +93,12 @@ def search(db, query, marketplace="Amazon.com", fmt="kindle"):
         raise ValueError("Build the database first")
     with closing(sqlite3.connect(target.as_uri() + "?mode=ro", uri=True)) as conn:
         check_database(conn)
-        return conn.execute(
+        rows = conn.execute(
             "SELECT path, observed_on, node_id FROM categories "
-            "WHERE marketplace=? AND format=? AND instr(lower(path), lower(?))>0 "
-            "ORDER BY path", (marketplace, fmt, query)).fetchall()
+            "WHERE marketplace=? AND format=?", (marketplace, fmt)).fetchall()
+        q = query_text(query)
+        return sorted((row for row in rows if q in fold(row[0]) or q in fold(row[2] or "")),
+                      key=lambda row: row[0].split(" > "))
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
