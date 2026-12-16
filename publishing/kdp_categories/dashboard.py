@@ -11,7 +11,10 @@ MARKER = "__CPS_DATA_PLACEHOLDER__"
 def payload(reference):
     count = catalog.validate_reference(reference)
     observed = catalog.load_observed()
-    profiles = catalog.read("book_profiles.json")["books"]
+    profile_data = catalog.read("book_profiles.json")
+    mapping_data = catalog.read("book_mappings.json")
+    catalog.validate_editorial(profile_data, mapping_data, observed)
+    profiles = profile_data["books"]
     markets = sorted({r["marketplace"] for r in observed["categories"]} | {"Amazon.com"})
     scopes = {}
     for market in markets:
@@ -19,7 +22,7 @@ def payload(reference):
             scopes[market + "|" + fmt] = catalog.catalogue(reference, market, fmt)
     return {"historical_count": count, "observed_count": len(observed["categories"]),
             "source": reference["source"], "markets": markets, "profiles": profiles,
-            "scopes": scopes, "mappings": catalog.read("book_mappings.json")["records"]}
+            "scopes": scopes, "mappings": mapping_data["records"]}
 
 def render(data, template):
     if template.count(MARKER) != 1:
