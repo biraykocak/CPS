@@ -3,30 +3,13 @@ import argparse
 import json
 import sqlite3
 from pathlib import Path
-from datetime import date
+from validation import validate_observed
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = ROOT / "categories.json"
 
 def load():
-    data = json.loads(SOURCE.read_text(encoding="utf-8"))
-    sources = {s["id"] for s in data["sources"]}
-    ids, keys = set(), set()
-    for row in data["categories"]:
-        key = (row["marketplace"], row["format"], tuple(row["path"]))
-        if row["id"] in ids or key in keys:
-            raise ValueError("Duplicate category ID or scoped path")
-        if row["status"] != "picker_observed" or row["source_id"] not in sources:
-            raise ValueError("Category must have picker evidence")
-        if not row["path"] or any(not isinstance(p, str) or not p.strip() or "…" in p for p in row["path"]):
-            raise ValueError("Incomplete category path")
-        date.fromisoformat(row["observed_on"])
-        ids.add(row["id"])
-        keys.add(key)
-    for row in data["verification_queue"]:
-        if row["status"] not in ("unverified_candidate", "truncated_picker_label"):
-            raise ValueError("Invalid queue status")
-    return data
+    return validate_observed(json.loads(SOURCE.read_text(encoding="utf-8")))
 
 def build(data, db):
     with sqlite3.connect(db) as conn:
