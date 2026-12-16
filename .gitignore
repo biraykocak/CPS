@@ -1,0 +1,9 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Legacy default database created from repository root
+/categories.sqlite3
+/categories.sqlite3-journal
+/categories.sqlite3-wal
+/categories.sqlite3-shm
