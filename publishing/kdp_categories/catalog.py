@@ -4,6 +4,7 @@ import json
 import subprocess
 from pathlib import Path
 from category_db import load as load_observed
+from validation import validate_editorial
 
 ROOT = Path(__file__).resolve().parent
 PIN = "fa58136bb7113d45aa29711f815d39abef240a36"
@@ -115,6 +116,8 @@ def main():
     ref = json.loads(Path(a.reference).read_text(encoding="utf-8"))
     count = validate_reference(ref)
     if a.cmd == "validate":
+        observed = load_observed()
+        validate_editorial(read("book_profiles.json"), read("book_mappings.json"), observed)
         print(f"PASS: {count} historical placements; {len(load_observed()['categories'])} picker observations")
         return
     rows = catalogue(ref, a.marketplace, a.format)
