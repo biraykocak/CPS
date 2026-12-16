@@ -62,8 +62,9 @@ class PolicyTests(unittest.TestCase):
 
     def test_sqlite_unicode_and_id_search(self):
         data = copy.deepcopy(category_db.load())
-        data["categories"][0]["path"] = ["Business", "Straße"]
-        data["categories"][0]["node_id"] = "AbC123"
+        synthetic = copy.deepcopy(data["categories"][0])
+        synthetic.update(id="TEST-UNICODE-001", path=["Business", "Straße"], node_id="AbC123")
+        data["categories"].append(synthetic)
         with tempfile.TemporaryDirectory() as tmp:
             db = Path(tmp) / "test.sqlite3"
             category_db.build(data, db)
