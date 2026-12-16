@@ -6,6 +6,8 @@ import tempfile
 import webbrowser
 from pathlib import Path
 import catalog
+from policy import fold_table, missing_paths
+from validation import FORMATS
 
 ROOT = Path(__file__).resolve().parent
 MARKER = "__CPS_DATA_PLACEHOLDER__"
@@ -19,12 +21,23 @@ def payload(reference):
     profiles = profile_data["books"]
     markets = sorted({r["marketplace"] for r in observed["categories"]} | {"Amazon.com"})
     scopes = {}
+    effective_profiles = {}
+    profile_warnings = {}
     for market in markets:
-        for fmt in ("kindle", "paperback", "hardcover"):
-            scopes[market + "|" + fmt] = catalog.catalogue(reference, market, fmt)
+        for fmt in sorted(FORMATS):
+            scope = market + "|" + fmt
+            rows = scopes[scope] = catalog.catalogue(reference, market, fmt)
+            effective_profiles[scope] = {}
+            profile_warnings[scope] = {}
+            for book, profile in profiles.items():
+                paths = catalog.profile_paths(profile, market, fmt)
+                effective_profiles[scope][book] = paths
+                profile_warnings[scope][book] = missing_paths(rows, paths)
     return {"historical_count": count, "observed_count": len(observed["categories"]),
             "source": reference["source"], "markets": markets, "profiles": profiles,
-            "scopes": scopes, "mappings": mapping_data["records"]}
+            "scopes": scopes, "mappings": mapping_data["records"],
+            "effective_profiles": effective_profiles, "profile_warnings": profile_warnings,
+            "fold_table": fold_table()}
 
 def render(data, template):
     if template.count(MARKER) != 1:
