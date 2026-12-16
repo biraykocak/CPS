@@ -34,6 +34,13 @@
       "type": "user_supplied_picker_screenshot",
       "date": "2026-12-13",
       "description": "B002 Kindle Books > Business & Money > Management & Leadership; 20 fully readable placement labels, 2 truncated. Operations Research checked; Management Science and Production & Operations unchecked in this screenshot. No saved placement or node ID established."
+    },
+    {
+      "id": "S06",
+      "type": "user_supplied_title_details_screenshot",
+      "date": "2026-12-13",
+      "description": "Referenced by existing B002 title-details mapping records and PICKER_UPDATE_20261213.md; original screenshot not independently inspected during IAR-001. Not picker-placement, saved-state or publication proof.",
+      "verification_status": "pending_original_review"
     }
   ],
   "categories": [
